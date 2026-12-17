@@ -697,7 +697,7 @@
     }
 
     /* ==========================================================================
-       INTERACTIVE CHRISTMAS WISH TREE & KEEPSAKE HIGHLIGHTS
+       INTERACTIVE CHRISTMAS WISH TREE
        ========================================================================== */
     .wish-tree-box {
       position: relative;
@@ -746,13 +746,13 @@
     }
 
     /* ==========================================================================
-       NEW YEAR 2027 COUNTDOWN & SHARING
+       NEW YEAR 2027 COUNTDOWN
        ========================================================================== */
     .countdown {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 10px;
-      margin: 18px 0 24px;
+      margin: 18px 0 8px;
     }
 
     .time-box {
@@ -774,70 +774,6 @@
       font-weight: 600;
       text-transform: uppercase;
       color: var(--evergreen);
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      justify-content: center;
-      margin-top: 8px;
-    }
-
-    .btn {
-      border: none;
-      padding: 12px 22px;
-      border-radius: 12px;
-      font-family: inherit;
-      font-size: 0.92rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.2s ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-    }
-
-    .btn-wa {
-      background: #25D366;
-      color: #ffffff;
-      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
-    }
-
-    .btn-gold {
-      background: linear-gradient(135deg, var(--evergreen), var(--evergreen-light));
-      color: #ffffff;
-    }
-
-    .personalize-row {
-      display: flex;
-      gap: 8px;
-      margin-top: 18px;
-    }
-
-    input[type="text"] {
-      flex: 1;
-      padding: 11px 14px;
-      border-radius: 10px;
-      border: 1.5px solid rgba(15, 76, 58, 0.25);
-      background: #ffffff;
-      color: var(--text-main);
-      font-family: inherit;
-      font-size: 0.92rem;
-      outline: none;
-    }
-
-    input[type="text"]:focus {
-      border-color: var(--evergreen);
-    }
-
-    .copy-msg {
-      margin-top: 10px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--evergreen);
-      min-height: 20px;
     }
 
     @keyframes floatBox {
@@ -990,7 +926,7 @@
             id="santaPortrait"
             src="1000024007.jpg"
             alt="Little Princess Santa Christmas Portrait"
-            onerror="this.onerror=null;this.src='https://placehold.co/460x460/c81e32/ffffff?text=Tap+Select+Photo+Below';"
+            onerror="this.onerror=null;this.src='https://placehold.co/460x460/c81e32/ffffff?text=Little+Santa';"
           />
           <div class="globe-snow-overlay"></div>
           <div class="globe-gloss"></div>
@@ -1022,7 +958,7 @@
   </section>
 
   <!-- ========================================================================
-       INTERACTIVE WISH TREE & KEEPSAKE HIGHLIGHTS
+       INTERACTIVE WISH TREE
        ======================================================================== -->
   <section id="wishTreeSection">
     <div class="glass-card reveal-on-scroll">
@@ -1087,7 +1023,7 @@
   </section>
 
   <!-- ========================================================================
-       NEW YEAR 2027 COUNTDOWN & SHARE
+       NEW YEAR 2027 COUNTDOWN
        ======================================================================== -->
   <section id="newYearSection">
     <div class="glass-card reveal-on-scroll">
@@ -1103,16 +1039,6 @@
         <div class="time-box"><strong id="mins">00</strong><span>Mins</span></div>
         <div class="time-box"><strong id="secs">00</strong><span>Secs</span></div>
       </div>
-
-      <div class="actions">
-        <button id="waBtn" class="btn btn-wa">📲 Share on WhatsApp</button>
-      </div>
-
-      <div class="personalize-row">
-        <input type="text" id="nameInput" placeholder="Personalize for a friend..." maxlength="30" />
-        <button id="copyBtn" class="btn btn-gold">Copy Link</button>
-      </div>
-      <div id="copyMsg" class="copy-msg"></div>
     </div>
   </section>
 
@@ -1161,7 +1087,6 @@
       osc.type = 'sine';
       osc.frequency.setValueAtTime(freq, now);
       gain.gain.setValueAtTime(0.001, now);
-      // Soft music-box attack and long gentle decay
       gain.gain.exponentialRampToValueAtTime(0.14, now + 0.05);
       gain.gain.exponentialRampToValueAtTime(0.0008, now + dur + 0.95);
       osc.connect(gain);
@@ -1181,7 +1106,6 @@
       playing = true;
       audioBtn.textContent = '🔊 Mute Chimes';
       let i = 0;
-      // Slow, gentle lullaby tempo (460ms per beat instead of 260ms)
       const beatMs = 460;
       const step = () => {
         if (!playing) return;
@@ -1202,7 +1126,7 @@
     audioBtn.addEventListener('click', () => (playing ? stopMusic() : startMusic()));
 
     /* ========================================================================
-       4. WINTER CRYSTAL SNOWFLAKES & GOLDEN SPARKLE CANVAS
+       3. WINTER CRYSTAL SNOWFLAKES & GOLDEN SPARKLE CANVAS
        ======================================================================== */
     const canvas = document.getElementById('fxCanvas');
     const ctx = canvas.getContext('2d');
@@ -1323,7 +1247,7 @@
     }
 
     /* ========================================================================
-       5. ENVELOPE UNWRAP, SNOW GLOBE SHAKE, WISH TREE & COOKIE/HUG INTERACTIONS
+       4. ENVELOPE UNWRAP, SNOW GLOBE SHAKE, WISH TREE & COOKIE/HUG INTERACTIONS
        ======================================================================== */
     function unwrap() {
       document.getElementById('envelopeStage').classList.add('opened');
@@ -1393,7 +1317,7 @@
     });
 
     /* ========================================================================
-       6. SCROLL REVEAL OBSERVER
+       5. SCROLL REVEAL OBSERVER
        ======================================================================== */
     const observer = new IntersectionObserver(
       (entries) => {
@@ -1412,7 +1336,7 @@
     document.querySelectorAll('.reveal-on-scroll').forEach((el) => observer.observe(el));
 
     /* ========================================================================
-       7. NEW YEAR 2027 LIVE COUNTDOWN
+       6. NEW YEAR 2027 LIVE COUNTDOWN
        ======================================================================== */
     const targetDate = new Date('January 1, 2027 00:00:00').getTime();
     function updateCountdown() {
@@ -1426,37 +1350,7 @@
     setInterval(updateCountdown, 1000);
 
     /* ========================================================================
-       8. WHATSAPP SHARE & CLIPBOARD LINK COPY
-       ======================================================================== */
-    document.getElementById('waBtn').addEventListener('click', () => {
-      const msg = `🎅❄️ Little Santa has a Merry Christmas 2026 & Happy New Year 2027 wish for you! Open here:\n${window.location.href}`;
-      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`, '_blank');
-    });
-
-    document.getElementById('copyBtn').addEventListener('click', () => {
-      const inputEl = document.getElementById('nameInput');
-      const val = inputEl.value.trim();
-      const base = window.location.origin + window.location.pathname;
-      const url = val ? `${base}?to=${encodeURIComponent(val)}` : base;
-
-      document.getElementById('cardName').textContent = val || 'Family & Friends';
-      document.getElementById('teaserName').textContent = val || 'You';
-
-      const tempInput = document.createElement('textarea');
-      tempInput.value = url;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      try {
-        document.execCommand('copy');
-        document.getElementById('copyMsg').textContent = `Copied personalized link for ${val || 'everyone'}!`;
-      } catch (err) {
-        document.getElementById('copyMsg').textContent = url;
-      }
-      document.body.removeChild(tempInput);
-    });
-
-    /* ========================================================================
-       9. START ANIMATION & SLEIGH STARDUST ON WINDOW LOAD
+       7. START ANIMATION & SLEIGH STARDUST ON WINDOW LOAD
        ======================================================================== */
     window.onload = function () {
       animateFx();
