@@ -1,1 +1,762 @@
 
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Little Santa's Christmas 2026 &amp; New Year 2027 Wishes!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & WINTER SNOW THEME
+       ========================================================================== */
+    :root {
+      --sky-top: #cbe7f7;
+      --sky-mid: #e6f4fc;
+      --sky-bot: #ffffff;
+      --evergreen: #0f4c3a;
+      --evergreen-light: #196b53;
+      --berry: #c81e32;
+      --berry-dark: #961020;
+      --gold: #d99b00;
+      --gold-bright: #f6c945;
+      --frost-card: rgba(255, 255, 255, 0.85);
+      --frost-border: rgba(255, 255, 255, 0.96);
+      --text-main: #132a3e;
+      --text-muted: #3d5a73;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 50%, var(--sky-bot) 100%);
+      color: var(--text-main);
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* Fullscreen Snow & Sparkle Canvas */
+    #fxCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Layered White Snowdrifts at Bottom of Screen */
+    .snowdrifts {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 165px;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .snowdrifts svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Overhead Twinkling Holiday Fairy Lights */
+    .fairy-wire {
+      position: fixed;
+      top: -12px;
+      left: -5%;
+      width: 110%;
+      height: 28px;
+      border-bottom: 2px solid rgba(15, 76, 58, 0.35);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 24;
+    }
+
+    .fairy-lights {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 54px;
+      pointer-events: none;
+      z-index: 25;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding: 0 10px;
+    }
+
+    .bulb {
+      width: 12px;
+      height: 18px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      margin-top: 12px;
+      position: relative;
+      animation: bulbTwinkle 1.8s infinite alternate ease-in-out;
+    }
+
+    .bulb::before {
+      content: '';
+      position: absolute;
+      top: -4px;
+      left: 3px;
+      width: 6px;
+      height: 5px;
+      background: #0f4c3a;
+      border-radius: 2px;
+    }
+
+    .bulb:nth-child(4n+1) { background: #ff2a44; box-shadow: 0 4px 14px #ff2a44; animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #ffd000; box-shadow: 0 4px 14px #ffd000; animation-delay: 0.45s; }
+    .bulb:nth-child(4n+3) { background: #10b981; box-shadow: 0 4px 14px #10b981; animation-delay: 0.9s; }
+    .bulb:nth-child(4n+4) { background: #38bdf8; box-shadow: 0 4px 14px #38bdf8; animation-delay: 1.35s; }
+
+    @keyframes bulbTwinkle {
+      0% { opacity: 0.45; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1.12); }
+    }
+
+    /* Top-Right Audio Toggle Button */
+    .audio-btn {
+      position: fixed;
+      top: 34px;
+      right: 16px;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px solid rgba(200, 30, 50, 0.28);
+      color: var(--berry);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(19, 42, 62, 0.12);
+      backdrop-filter: blur(8px);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .audio-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(19, 42, 62, 0.18);
+    }
+
+    /* ==========================================================================
+       FLYING SANTA SLEIGH ARRIVAL (AT START)
+       ========================================================================== */
+    .sleigh-track {
+      position: fixed;
+      top: 9%;
+      left: 0;
+      width: 100%;
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    .santa-sleigh-rig {
+      width: clamp(240px, 48vw, 370px);
+      filter: drop-shadow(0 12px 18px rgba(19, 42, 62, 0.2));
+      animation: sleighFlyAcross 6.8s cubic-bezier(0.25, 0.85, 0.45, 1) forwards,
+                 sleighBob 1.5s ease-in-out infinite;
+      will-change: transform, opacity;
+    }
+
+    @keyframes sleighFlyAcross {
+      0% {
+        transform: translateX(-115%) translateY(-25px) rotate(-6deg) scale(0.82);
+        opacity: 0;
+      }
+      12% {
+        opacity: 1;
+      }
+      52% {
+        transform: translateX(calc(50vw - 50%)) translateY(8px) rotate(2deg) scale(1);
+        opacity: 1;
+      }
+      85% {
+        transform: translateX(calc(84vw - 40%)) translateY(-16px) rotate(-4deg) scale(0.95);
+        opacity: 1;
+      }
+      100% {
+        transform: translateX(115vw) translateY(-42px) rotate(-8deg) scale(0.85);
+        opacity: 0;
+      }
+    }
+
+    @keyframes sleighBob {
+      0%, 100% { margin-top: 0px; }
+      50% { margin-top: -10px; }
+    }
+
+    /* ==========================================================================
+       SCROLLABLE SECTIONS LAYOUT
+       ========================================================================== */
+    section {
+      position: relative;
+      z-index: 10;
+      min-height: 100vh;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 72px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       FESTIVE WAX-SEALED ENVELOPE OPENER
+       ========================================================================== */
+    .teaser {
+      font-size: clamp(1.1rem, 3.6vw, 1.3rem);
+      font-weight: 500;
+      color: var(--text-main);
+      margin-bottom: 30px;
+      background: rgba(255, 255, 255, 0.8);
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 8px 20px rgba(19, 42, 62, 0.08);
+    }
+
+    .teaser span {
+      color: var(--berry);
+      font-weight: 700;
+    }
+
+    .envelope-stage {
+      position: relative;
+      width: 280px;
+      height: 185px;
+      cursor: pointer;
+      perspective: 1000px;
+      user-select: none;
+      animation: floatBox 2.5s infinite ease-in-out;
+    }
+
+    .envelope-stage.opened {
+      animation: none;
+    }
+
+    .env-back {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #b8182b, #870c1b);
+      border-radius: 14px;
+      box-shadow: 0 22px 45px rgba(150, 16, 32, 0.28);
+    }
+
+    .env-letter {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 12px;
+      height: 155px;
+      background: linear-gradient(180deg, #ffffff, #f8fafc);
+      border-radius: 10px;
+      padding: 16px 12px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      transition: transform 0.85s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      border: 1px solid rgba(217, 155, 0, 0.35);
+    }
+
+    .env-letter-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.75rem;
+      color: var(--berry);
+      line-height: 1.1;
+    }
+
+    .env-letter-sub {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--evergreen);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .envelope-stage.opened .env-letter {
+      transform: translateY(-88px);
+    }
+
+    .env-front {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      overflow: hidden;
+      border-radius: 14px;
+    }
+
+    .env-front::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #d92338, #ad1325);
+      clip-path: polygon(0 0, 50% 54%, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .env-front::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, #961020, #c81e32);
+      clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+      border-top: 2px solid rgba(246, 201, 69, 0.45);
+    }
+
+    .env-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 112px;
+      background: linear-gradient(180deg, #e62940, #b8182b);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.65s ease, z-index 0.2s;
+      z-index: 4;
+      border-radius: 14px 14px 0 0;
+    }
+
+    .envelope-stage.opened .env-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 78px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffe885, #d99b00 70%, #9c6d00);
+      border: 3px solid #fff3b0;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      transition: transform 0.45s ease, opacity 0.4s ease;
+    }
+
+    .envelope-stage.opened .wax-seal {
+      transform: translateX(-50%) scale(1.35);
+      opacity: 0;
+    }
+
+    .tap-pill {
+      margin-top: 30px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--evergreen), var(--evergreen-light));
+      border: 2px solid #fff;
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 12px 26px rgba(15, 76, 58, 0.25);
+      transition: transform 0.2s ease;
+    }
+
+    .tap-pill:hover {
+      transform: scale(1.04);
+    }
+
+    .scroll-cue {
+      margin-top: 26px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--evergreen);
+      opacity: 0;
+      transition: opacity 0.8s ease;
+      animation: bounceDown 1.6s infinite;
+    }
+
+    .scroll-cue.show {
+      opacity: 1;
+    }
+
+    /* ==========================================================================
+       FROSTED GLASS CARDS & SCROLL REVEAL
+       ========================================================================== */
+    .glass-card {
+      background: var(--frost-card);
+      border: 2px solid var(--frost-border);
+      border-radius: 28px;
+      padding: 36px 24px;
+      width: 100%;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 24px 55px rgba(19, 42, 62, 0.14);
+      opacity: 0;
+      transform: translateY(42px);
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+
+    .glass-card.reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--evergreen);
+      background: rgba(15, 76, 58, 0.1);
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      animation: badgeGlow 3s infinite ease-in-out;
+    }
+
+    @keyframes badgeGlow {
+      0%, 100% { box-shadow: 0 0 0 rgba(15, 76, 58, 0); }
+      50% { box-shadow: 0 0 16px rgba(217, 155, 0, 0.28); }
+    }
+
+    /* ==========================================================================
+       MAGICAL SNOW GLOBE WITH LITTLE SANTA
+       ========================================================================== */
+    .snowglobe-wrap {
+      position: relative;
+      width: 255px;
+      margin: 0 auto 20px;
+      cursor: pointer;
+    }
+
+    .globe-halo {
+      position: absolute;
+      top: -10px;
+      left: -5px;
+      width: 265px;
+      height: 265px;
+      border-radius: 50%;
+      border: 2px dashed rgba(217, 155, 0, 0.48);
+      animation: spinSlow 18s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes spinSlow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .snowglobe-dome {
+      position: relative;
+      width: 245px;
+      height: 245px;
+      margin: 0 auto;
+      border-radius: 50%;
+      padding: 7px;
+      background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.9), rgba(186, 230, 253, 0.45));
+      border: 4px solid #ffffff;
+      box-shadow:
+        inset 0 12px 24px rgba(255, 255, 255, 0.85),
+        inset 0 -12px 22px rgba(19, 42, 62, 0.18),
+        0 18px 36px rgba(19, 42, 62, 0.18);
+      overflow: hidden;
+      transition: transform 0.35s ease;
+    }
+
+    .snowglobe-dome.shaking {
+      animation: globeShake 0.65s ease-in-out;
+    }
+
+    @keyframes globeShake {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-7deg); }
+      40% { transform: rotate(7deg); }
+      60% { transform: rotate(-5deg); }
+      80% { transform: rotate(5deg); }
+    }
+
+    .snowglobe-dome img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .globe-gloss {
+      position: absolute;
+      top: 14px;
+      left: 26px;
+      width: 72px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.55);
+      transform: rotate(-28deg);
+      pointer-events: none;
+    }
+
+    .globe-snow-overlay {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background-image:
+        radial-gradient(circle, #fff 2px, transparent 2.5px),
+        radial-gradient(circle, #fff 1.5px, transparent 2px);
+      background-size: 36px 36px, 24px 24px;
+      background-position: 0 0, 12px 16px;
+      opacity: 0.72;
+      animation: globeSnowFall 3.5s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes globeSnowFall {
+      0% { background-position: 0 0, 12px 16px; }
+      100% { background-position: 18px 72px, -12px 72px; }
+    }
+
+    .snowglobe-base {
+      width: 185px;
+      height: 44px;
+      margin: -14px auto 0;
+      position: relative;
+      z-index: 2;
+      background: linear-gradient(180deg, #8b5a2b, #5c3816);
+      border-radius: 10px 10px 18px 18px;
+      border-top: 4px solid #f6c945;
+      box-shadow: 0 12px 24px rgba(19, 42, 62, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .snowglobe-plaque {
+      background: linear-gradient(90deg, #d99b00, #ffe27a, #d99b00);
+      color: #3b2300;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 3px 12px;
+      border-radius: 6px;
+    }
+
+    .globe-controls {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 12px;
+    }
+
+    .shake-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(15, 76, 58, 0.09);
+      border: 1px solid rgba(15, 76, 58, 0.28);
+      color: var(--evergreen);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .shake-btn:hover {
+      background: rgba(15, 76, 58, 0.16);
+      transform: translateY(-1px);
+    }
+
+    /* Festive Santa Hat Badge on Snow Globe */
+    .globe-santa-hat {
+      position: absolute;
+      top: -22px;
+      right: 16px;
+      width: 78px;
+      height: 68px;
+      z-index: 6;
+      pointer-events: none;
+      transform: rotate(16deg);
+      filter: drop-shadow(0 6px 10px rgba(19, 42, 62, 0.22));
+    }
+
+    h1, h2 {
+      font-family: 'Great Vibes', cursive;
+      font-weight: 400;
+      font-size: clamp(2.5rem, 7.5vw, 3.5rem);
+      line-height: 1.15;
+      color: var(--berry);
+      margin: 8px 0 12px;
+    }
+
+    .recipient-line {
+      font-size: 1.18rem;
+      font-weight: 600;
+      color: var(--evergreen);
+      margin-bottom: 4px;
+    }
+
+    .recipient-line span {
+      color: var(--berry);
+    }
+
+    p.body-text {
+      font-size: 0.96rem;
+      line-height: 1.72;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    /* Interactive Cookie & Hug Treat Bar */
+    .treat-bar {
+      margin-top: 14px;
+      padding: 14px 16px;
+      background: linear-gradient(135deg, rgba(255, 248, 225, 0.92), rgba(255, 255, 255, 0.95));
+      border: 1.5px solid rgba(217, 155, 0, 0.35);
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .treat-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .treat-btn {
+      background: #ffffff;
+      border: 1.5px solid rgba(200, 30, 50, 0.25);
+      color: var(--berry);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(19, 42, 62, 0.06);
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .treat-btn:active {
+      transform: scale(0.93);
+    }
+
+    .treat-btn:hover {
+      background: #fff5f6;
+      transform: translateY(-2px);
+    }
+
+    .treat-status {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--evergreen);
+    }
+
+    /* Floating Emoji Popups on Tap */
+    .floating-emoji {
+      position: fixed;
+      pointer-events: none;
+      font-size: 1.65rem;
+      z-index: 50;
+      animation: floatUpFade 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes floatUpFade {
+      0% { transform: translate(-50%, 0) scale(0.6); opacity: 1; }
+      100% { transform: translate(-50%, -95px) scale(1.35); opacity: 0; }
+    }
+
+    /* ==========================================================================
+       INTERACTIVE CHRISTMAS WISH TREE & KEEPSAKE HIGHLIGHTS
+       ========================================================================== */
+    .wish-tree-box {
+      position: relative;
+      width: 260px;
+      height: 270px;
+      margin: 6px auto 14px;
+    }
+
+    .tree-star-spin {
+      transform-origin: 130px 20px;
+      animation: starPulse 2.4s infinite ease-in-out;
+    }
+
+    @keyframes starPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.16) rotate(8deg); }
+    }
+
+    .ornament-spot {
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+
+    .ornament-spot:hover {
+      transform: scale(1.16);
+    }
+
+    .ornament-spot.tapped circle {
+      stroke: #ffd000;
+      stroke-width: 3.5;
+    }
+
+    .wish-readout {
+      min-height: 54px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1.5px dashed rgba(200, 30, 50, 0.35);
+      border-radius: 16px;
+      padding: 12px 16px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    /* ==========================================================================
+       NEW YEAR 2027 COUNTDOWN & SHARING
+       ========================================================================== */
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 18px 0 24px;
+    }
+
+    .time-box {
+      background: #ffffff;
+ 
