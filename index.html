@@ -46,7 +46,7 @@
       position: relative;
     }
 
-    /* Fullscreen Snow & Sparkle Canvas */
+    /* Fullscreen Falling Crystal Snowflakes & Sparkles Canvas */
     #fxCanvas {
       position: fixed;
       inset: 0;
@@ -157,50 +157,25 @@
     }
 
     /* ==========================================================================
-       FLYING SANTA SLEIGH ARRIVAL (AT START)
+       CONTINUOUS OUTER-PERIMETER CLOCKWISE SANTA SLEIGHS (DUAL OPPOSITE)
        ========================================================================== */
-    .sleigh-track {
+    .santa-perimeter-rig {
       position: fixed;
-      top: 9%;
+      top: 0;
       left: 0;
-      width: 100%;
+      width: 158px;
+      max-width: 34vw;
       pointer-events: none;
-      z-index: 15;
+      z-index: 20;
+      transform-origin: center center;
+      filter: drop-shadow(0 8px 14px rgba(19, 42, 62, 0.22));
+      will-change: transform;
     }
 
-    .santa-sleigh-rig {
-      width: clamp(240px, 48vw, 370px);
-      filter: drop-shadow(0 12px 18px rgba(19, 42, 62, 0.2));
-      animation: sleighFlyAcross 6.8s cubic-bezier(0.25, 0.85, 0.45, 1) forwards,
-                 sleighBob 1.5s ease-in-out infinite;
-      will-change: transform, opacity;
-    }
-
-    @keyframes sleighFlyAcross {
-      0% {
-        transform: translateX(-115%) translateY(-25px) rotate(-6deg) scale(0.82);
-        opacity: 0;
-      }
-      12% {
-        opacity: 1;
-      }
-      52% {
-        transform: translateX(calc(50vw - 50%)) translateY(8px) rotate(2deg) scale(1);
-        opacity: 1;
-      }
-      85% {
-        transform: translateX(calc(84vw - 40%)) translateY(-16px) rotate(-4deg) scale(0.95);
-        opacity: 1;
-      }
-      100% {
-        transform: translateX(115vw) translateY(-42px) rotate(-8deg) scale(0.85);
-        opacity: 0;
-      }
-    }
-
-    @keyframes sleighBob {
-      0%, 100% { margin-top: 0px; }
-      50% { margin-top: -10px; }
+    .santa-perimeter-rig svg {
+      width: 100%;
+      height: auto;
+      display: block;
     }
 
     /* ==========================================================================
@@ -210,9 +185,9 @@
       position: relative;
       z-index: 10;
       min-height: 100vh;
-      max-width: 600px;
+      max-width: 580px;
       margin: 0 auto;
-      padding: 72px 20px;
+      padding: 76px 24px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -221,14 +196,14 @@
     }
 
     /* ==========================================================================
-       FESTIVE WAX-SEALED ENVELOPE OPENER
+       SECTION 1: WAX-SEALED ENVELOPE OPENER (HERO)
        ========================================================================== */
     .teaser {
       font-size: clamp(1.1rem, 3.6vw, 1.3rem);
       font-weight: 500;
       color: var(--text-main);
       margin-bottom: 30px;
-      background: rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.85);
       padding: 10px 22px;
       border-radius: 999px;
       border: 1px solid rgba(255, 255, 255, 0.95);
@@ -248,6 +223,11 @@
       perspective: 1000px;
       user-select: none;
       animation: floatBox 2.5s infinite ease-in-out;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .envelope-stage:hover {
+      transform: scale(1.04) translateY(-4px);
     }
 
     .envelope-stage.opened {
@@ -363,7 +343,7 @@
       align-items: center;
       justify-content: center;
       font-size: 1.35rem;
-      transition: transform 0.45s ease, opacity 0.4s ease;
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
     }
 
     .envelope-stage.opened .wax-seal {
@@ -383,11 +363,15 @@
       font-weight: 600;
       cursor: pointer;
       box-shadow: 0 12px 26px rgba(15, 76, 58, 0.25);
-      transition: transform 0.2s ease;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .tap-pill:hover {
-      transform: scale(1.04);
+      transform: scale(1.07) translateY(-2px);
+    }
+
+    .tap-pill:active {
+      transform: scale(0.93);
     }
 
     .scroll-cue {
@@ -405,7 +389,7 @@
     }
 
     /* ==========================================================================
-       FROSTED GLASS CARDS & SCROLL REVEAL
+       FROSTED GLASS CARDS WITH PLAYFUL SPRING "BUMP" ENTRANCE (SECTIONS 2, 3, 4)
        ========================================================================== */
     .glass-card {
       background: var(--frost-card);
@@ -416,13 +400,37 @@
       backdrop-filter: blur(16px);
       box-shadow: 0 24px 55px rgba(19, 42, 62, 0.14);
       opacity: 0;
-      transform: translateY(42px);
-      transition: opacity 0.85s ease, transform 0.85s ease;
+      transform: translateY(50px) scale(0.86);
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.3s ease;
     }
 
     .glass-card.reveal {
-      opacity: 1;
-      transform: translateY(0);
+      animation: cardBumpIn 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    .glass-card.reveal:hover {
+      transform: translateY(-4px) scale(1.015);
+      box-shadow: 0 30px 64px rgba(19, 42, 62, 0.18);
+    }
+
+    @keyframes cardBumpIn {
+      0% {
+        opacity: 0;
+        transform: translateY(50px) scale(0.86);
+      }
+      55% {
+        opacity: 1;
+        transform: translateY(-12px) scale(1.035);
+      }
+      78% {
+        opacity: 1;
+        transform: translateY(5px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
     }
 
     .badge {
@@ -445,13 +453,244 @@
     }
 
     /* ==========================================================================
-       MAGICAL SNOW GLOBE WITH LITTLE SANTA
+       SECTION 2: LUXURY 3D-STYLE GIFT BOX UNWRAPPING & SNOW GLOBE POP-OUT REVEAL
        ========================================================================== */
+    .reveal-stage {
+      position: relative;
+      width: 265px;
+      min-height: 295px;
+      margin: 0 auto 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
     .snowglobe-wrap {
       position: relative;
       width: 255px;
-      margin: 0 auto 20px;
+      margin: 0 auto;
       cursor: pointer;
+      z-index: 2;
+      opacity: 0;
+      transform: translateY(58px) scale(0.28);
+      transform-origin: center bottom;
+      transition: transform 0.95s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.55s ease;
+      pointer-events: none;
+    }
+
+    .reveal-stage.unwrapped .snowglobe-wrap {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    /* Luxury Gift Box Overlay */
+    .luxury-gift-box {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 196px;
+      height: 178px;
+      transform: translate(-50%, -44%);
+      z-index: 12;
+      cursor: pointer;
+      perspective: 900px;
+      animation: giftBreathe 2.4s infinite ease-in-out;
+      transition: opacity 0.65s ease 0.45s, transform 0.65s ease 0.45s;
+    }
+
+    .luxury-gift-box::before {
+      content: '';
+      position: absolute;
+      inset: -18px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(246, 201, 69, 0.42) 0%, rgba(200, 30, 50, 0.14) 55%, transparent 75%);
+      z-index: -1;
+      animation: giftGlowPulse 2.4s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    @keyframes giftBreathe {
+      0%, 100% { transform: translate(-50%, -44%) rotate(0deg) scale(1); }
+      20% { transform: translate(-50%, -46%) rotate(-2.2deg) scale(1.03); }
+      40% { transform: translate(-50%, -45%) rotate(2.2deg) scale(1.03); }
+      60% { transform: translate(-50%, -44%) rotate(-1deg) scale(1.01); }
+    }
+
+    @keyframes giftGlowPulse {
+      0%, 100% { opacity: 0.65; transform: scale(0.95); }
+      50% { opacity: 1; transform: scale(1.1); }
+    }
+
+    .gift-body {
+      position: absolute;
+      bottom: 0;
+      left: 10px;
+      right: 10px;
+      height: 132px;
+      border-radius: 8px 8px 14px 14px;
+      background: linear-gradient(135deg, #d92338 0%, #c81e32 52%, #8f0e1e 100%);
+      box-shadow:
+        0 20px 38px rgba(150, 16, 32, 0.34),
+        inset 0 6px 14px rgba(255, 255, 255, 0.22),
+        inset 0 -10px 18px rgba(0, 0, 0, 0.22);
+      overflow: hidden;
+      transition: transform 0.65s ease 0.2s, opacity 0.55s ease 0.3s;
+    }
+
+    /* Vertical & Horizontal Shimmering Gold Ribbons on Body */
+    .gift-body::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 30px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #b88200, #f6c945 28%, #fff3b0 50%, #f6c945 72%, #b88200);
+      box-shadow: 0 0 12px rgba(246, 201, 69, 0.45);
+    }
+
+    .gift-body::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 24px;
+      transform: translateY(-50%);
+      background: linear-gradient(180deg, #b88200, #f6c945 30%, #fff3b0 50%, #f6c945 70%, #b88200);
+    }
+
+    .gift-inner-glow {
+      position: absolute;
+      top: 28px;
+      left: 24px;
+      right: 24px;
+      height: 46px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff8d6 0%, #f6c945 45%, transparent 75%);
+      opacity: 0;
+      transform: scale(0.4);
+      pointer-events: none;
+      transition: opacity 0.45s ease, transform 0.6s ease;
+    }
+
+    .gift-lid {
+      position: absolute;
+      top: 18px;
+      left: 0;
+      right: 0;
+      height: 44px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #e62940 0%, #c81e32 55%, #961020 100%);
+      box-shadow:
+        0 10px 22px rgba(0, 0, 0, 0.25),
+        inset 0 4px 10px rgba(255, 255, 255, 0.28);
+      z-index: 3;
+      transform-origin: center center;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease 0.18s;
+    }
+
+    .gift-lid::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 32px;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #b88200, #f6c945 28%, #fff3b0 50%, #f6c945 72%, #b88200);
+    }
+
+    /* Sculpted Layered Gold Bow */
+    .gift-bow {
+      position: absolute;
+      top: -34px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 96px;
+      height: 46px;
+      pointer-events: none;
+    }
+
+    .bow-loop {
+      position: absolute;
+      bottom: 0;
+      width: 46px;
+      height: 36px;
+      border: 9px solid #f6c945;
+      border-radius: 50% 50% 10% 50%;
+      background: linear-gradient(135deg, #fff3b0, #d99b00);
+      box-shadow: 0 4px 10px rgba(156, 109, 0, 0.35), inset 0 2px 5px #fff;
+    }
+
+    .bow-loop.left {
+      left: 4px;
+      transform: rotate(-18deg);
+    }
+
+    .bow-loop.right {
+      right: 4px;
+      transform: scaleX(-1) rotate(-18deg);
+    }
+
+    .bow-knot {
+      position: absolute;
+      bottom: -2px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff8cc, #f6c945 55%, #b88200 100%);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+      z-index: 2;
+    }
+
+    .gift-tag {
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      background: #fffdf5;
+      color: var(--berry);
+      border: 1.5px solid #f6c945;
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      transform: rotate(-8deg);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.16);
+      z-index: 2;
+    }
+
+    /* Unwrapped Animation States */
+    .reveal-stage.unwrapped .luxury-gift-box {
+      animation: none;
+      pointer-events: none;
+    }
+
+    .reveal-stage.unwrapped .gift-lid {
+      transform: translateY(-135px) translateX(28px) rotate(22deg) scale(0.92);
+      opacity: 0;
+    }
+
+    .reveal-stage.unwrapped .gift-inner-glow {
+      opacity: 1;
+      transform: scale(1.85);
+    }
+
+    .reveal-stage.unwrapped .gift-body {
+      transform: translateY(38px) scale(0.86);
+      opacity: 0;
+    }
+
+    .reveal-stage.unwrapped .luxury-gift-box::before {
+      opacity: 0;
+      transition: opacity 0.45s ease;
     }
 
     .globe-halo {
@@ -485,7 +724,11 @@
         inset 0 -12px 22px rgba(19, 42, 62, 0.18),
         0 18px 36px rgba(19, 42, 62, 0.18);
       overflow: hidden;
-      transition: transform 0.35s ease;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .snowglobe-dome:hover {
+      transform: scale(1.04);
     }
 
     .snowglobe-dome.shaking {
@@ -493,11 +736,11 @@
     }
 
     @keyframes globeShake {
-      0%, 100% { transform: rotate(0deg); }
-      20% { transform: rotate(-7deg); }
-      40% { transform: rotate(7deg); }
-      60% { transform: rotate(-5deg); }
-      80% { transform: rotate(5deg); }
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-8deg) scale(1.04); }
+      40% { transform: rotate(8deg) scale(1.04); }
+      60% { transform: rotate(-5deg) scale(1.02); }
+      80% { transform: rotate(5deg) scale(1.02); }
     }
 
     .snowglobe-dome img {
@@ -518,6 +761,7 @@
       background: rgba(255, 255, 255, 0.55);
       transform: rotate(-28deg);
       pointer-events: none;
+      z-index: 5;
     }
 
     .globe-snow-overlay {
@@ -532,6 +776,7 @@
       opacity: 0.72;
       animation: globeSnowFall 3.5s linear infinite;
       pointer-events: none;
+      z-index: 5;
     }
 
     @keyframes globeSnowFall {
@@ -544,7 +789,7 @@
       height: 44px;
       margin: -14px auto 0;
       position: relative;
-      z-index: 2;
+      z-index: 6;
       background: linear-gradient(180deg, #8b5a2b, #5c3816);
       border-radius: 10px 10px 18px 18px;
       border-top: 4px solid #f6c945;
@@ -569,7 +814,9 @@
       display: flex;
       gap: 8px;
       justify-content: center;
-      margin-top: 12px;
+      margin-top: 8px;
+      position: relative;
+      z-index: 15;
     }
 
     .shake-btn {
@@ -579,31 +826,38 @@
       background: rgba(15, 76, 58, 0.09);
       border: 1px solid rgba(15, 76, 58, 0.28);
       color: var(--evergreen);
-      padding: 6px 14px;
+      padding: 8px 16px;
       border-radius: 999px;
       font-family: inherit;
-      font-size: 0.78rem;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.2s ease, transform 0.2s ease;
+      transition: background 0.2s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .shake-btn:hover {
       background: rgba(15, 76, 58, 0.16);
-      transform: translateY(-1px);
+      transform: translateY(-2px) scale(1.06);
     }
 
-    /* Festive Santa Hat Badge on Snow Globe */
-    .globe-santa-hat {
-      position: absolute;
-      top: -22px;
-      right: 16px;
-      width: 78px;
-      height: 68px;
-      z-index: 6;
-      pointer-events: none;
-      transform: rotate(16deg);
-      filter: drop-shadow(0 6px 10px rgba(19, 42, 62, 0.22));
+    .shake-btn:active {
+      transform: scale(0.92);
+    }
+
+    /* Typewriter Blinking Cursor */
+    .typewriter-cursor {
+      display: inline-block;
+      width: 2.5px;
+      height: 0.9em;
+      background-color: var(--berry);
+      margin-left: 2px;
+      vertical-align: middle;
+      animation: blinkCursor 0.7s infinite;
+    }
+
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
     }
 
     h1, h2 {
@@ -613,6 +867,7 @@
       line-height: 1.15;
       color: var(--berry);
       margin: 8px 0 12px;
+      min-height: 1.15em;
     }
 
     .recipient-line {
@@ -620,6 +875,7 @@
       font-weight: 600;
       color: var(--evergreen);
       margin-bottom: 4px;
+      min-height: 1.4em;
     }
 
     .recipient-line span {
@@ -631,6 +887,7 @@
       line-height: 1.72;
       color: var(--text-muted);
       margin-bottom: 18px;
+      min-height: 3.4em;
     }
 
     /* Interactive Cookie & Hug Treat Bar */
@@ -664,16 +921,16 @@
       font-weight: 600;
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(19, 42, 62, 0.06);
-      transition: transform 0.18s ease, background 0.18s ease;
-    }
-
-    .treat-btn:active {
-      transform: scale(0.93);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.18s ease;
     }
 
     .treat-btn:hover {
       background: #fff5f6;
-      transform: translateY(-2px);
+      transform: translateY(-3px) scale(1.06);
+    }
+
+    .treat-btn:active {
+      transform: scale(0.9);
     }
 
     .treat-status {
@@ -697,7 +954,7 @@
     }
 
     /* ==========================================================================
-       INTERACTIVE CHRISTMAS WISH TREE
+       SECTION 3: INTERACTIVE CHRISTMAS WISH TREE
        ========================================================================== */
     .wish-tree-box {
       position: relative;
@@ -718,11 +975,11 @@
 
     .ornament-spot {
       cursor: pointer;
-      transition: transform 0.25s ease;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .ornament-spot:hover {
-      transform: scale(1.16);
+      transform: scale(1.22);
     }
 
     .ornament-spot.tapped circle {
@@ -743,10 +1000,11 @@
       align-items: center;
       justify-content: center;
       margin-bottom: 14px;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     /* ==========================================================================
-       NEW YEAR 2027 COUNTDOWN
+       SECTION 4: NEW YEAR 2027 COUNTDOWN
        ========================================================================== */
     .countdown {
       display: grid;
@@ -761,6 +1019,11 @@
       border-radius: 16px;
       padding: 12px 6px;
       box-shadow: 0 6px 15px rgba(19, 42, 62, 0.05);
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .time-box:hover {
+      transform: translateY(-4px) scale(1.06);
     }
 
     .time-box strong {
@@ -818,74 +1081,12 @@
     🔇 Play Chimes
   </button>
 
-  <!-- Animated Santa in Sleigh Flying Across at Start -->
-  <div class="sleigh-track" aria-hidden="true">
-    <div id="santaSleighRig" class="santa-sleigh-rig">
-      <svg viewBox="0 0 380 130" xmlns="http://www.w3.org/2000/svg">
-        <!-- Golden Magic Trail -->
-        <path d="M12,92 Q65,105 115,96" fill="none" stroke="#f6c945" stroke-width="3" stroke-dasharray="5 6" opacity="0.85" />
-        <circle cx="24" cy="84" r="3" fill="#d99b00" />
-        <circle cx="48" cy="102" r="2.5" fill="#d99b00" />
-        <circle cx="72" cy="86" r="2.5" fill="#c81e32" />
-
-        <!-- Reins connecting Santa to Reindeer -->
-        <path d="M155,66 Q210,78 278,66" fill="none" stroke="#a67200" stroke-width="2" />
-        <path d="M155,66 Q220,84 328,64" fill="none" stroke="#a67200" stroke-width="1.8" />
-
-        <!-- Sleigh Runners (Gold) -->
-        <path d="M62,108 L168,108 Q186,108 188,92" fill="none" stroke="#d99b00" stroke-width="4.5" stroke-linecap="round" />
-        <line x1="88" y1="94" x2="84" y2="108" stroke="#a67200" stroke-width="3.5" />
-        <line x1="146" y1="94" x2="146" y2="108" stroke="#a67200" stroke-width="3.5" />
-
-        <!-- Sleigh Body (Berry Red & Gold Trim) -->
-        <path d="M64,56 Q68,96 96,96 L154,96 Q172,96 174,72 L152,72 Q144,82 126,82 L98,82 Q82,82 78,56 Z" fill="#c81e32" />
-        <path d="M64,56 Q68,96 96,96 L154,96 Q172,96 174,72" fill="none" stroke="#f6c945" stroke-width="3.5" stroke-linecap="round" />
-
-        <!-- Gift Sack in Back of Sleigh -->
-        <circle cx="88" cy="64" r="17" fill="#0f4c3a" />
-        <rect x="81" y="45" width="14" height="6" rx="2" fill="#f6c945" />
-        <rect x="96" y="54" width="12" height="12" rx="2" fill="#e6394e" transform="rotate(-12 96 54)" />
-
-        <!-- Santa Sitting in Sleigh -->
-        <circle cx="128" cy="64" r="16" fill="#c81e32" />
-        <rect x="124" y="50" width="8" height="24" rx="3" fill="#ffffff" />
-        <!-- Santa Head & Beard -->
-        <circle cx="130" cy="42" r="11" fill="#f3c1a0" />
-        <path d="M120,44 Q130,58 140,44 Q136,52 130,52 Q124,52 120,44 Z" fill="#ffffff" />
-        <!-- Santa Hat -->
-        <path d="M119,37 C121,22 137,20 143,33 L139,37 Z" fill="#c81e32" />
-        <rect x="118" y="34" width="23" height="5" rx="2.5" fill="#ffffff" />
-        <circle cx="116" cy="36" r="3.5" fill="#ffffff" />
-        <!-- Waving Arm -->
-        <path d="M138,56 L152,44" stroke="#c81e32" stroke-width="7" stroke-linecap="round" />
-        <circle cx="153" cy="43" r="4" fill="#ffffff" />
-
-        <!-- Reindeer 1 (Back) -->
-        <g transform="translate(245, 42)">
-          <ellipse cx="26" cy="32" rx="16" ry="9" fill="#8b5a2b" />
-          <path d="M36,28 L42,14 L48,16 L43,30 Z" fill="#8b5a2b" />
-          <circle cx="46" cy="14" r="6.5" fill="#9c6633" />
-          <path d="M43,8 L40,0 M40,4 L36,2 M46,8 L49,0 M49,4 L53,2" stroke="#5c3a18" stroke-width="2" stroke-linecap="round" />
-          <path d="M15,38 L8,50 M22,39 L18,52 M34,39 L42,50 M39,37 L48,47" stroke="#6f451e" stroke-width="3" stroke-linecap="round" />
-          <circle cx="52" cy="14" r="2.2" fill="#1e293b" />
-        </g>
-
-        <!-- Rudolph (Lead Reindeer with Glowing Red Nose) -->
-        <g transform="translate(302, 36)">
-          <ellipse cx="26" cy="32" rx="16" ry="9" fill="#9c6633" />
-          <path d="M36,28 L42,14 L48,16 L43,30 Z" fill="#9c6633" />
-          <circle cx="46" cy="14" r="6.5" fill="#ad733c" />
-          <path d="M43,8 L40,0 M40,4 L36,2 M46,8 L49,0 M49,4 L53,2" stroke="#5c3a18" stroke-width="2" stroke-linecap="round" />
-          <path d="M15,38 L7,50 M22,39 L17,52 M34,39 L43,49 M39,37 L49,45" stroke="#7a4c22" stroke-width="3" stroke-linecap="round" />
-          <circle cx="53" cy="14" r="3.2" fill="#ff1e38" />
-          <circle cx="53" cy="14" r="6.5" fill="#ff1e38" opacity="0.35" />
-        </g>
-      </svg>
-    </div>
-  </div>
+  <!-- Dual Continuous Outer-Perimeter Clockwise Santa Sleighs (Opposite Sides) -->
+  <div id="santaPerimeterRig1" class="santa-perimeter-rig" aria-hidden="true"></div>
+  <div id="santaPerimeterRig2" class="santa-perimeter-rig" aria-hidden="true"></div>
 
   <!-- ========================================================================
-       HERO WAX-SEALED ENVELOPE OPENER
+       SECTION 1: HERO WAX-SEALED ENVELOPE OPENER (STATIC TEXT)
        ======================================================================== -->
   <section id="hero">
     <p class="teaser">Royal North Pole Mail for <span id="teaserName">You</span></p>
@@ -893,56 +1094,67 @@
       <div class="env-back"></div>
       <div class="env-letter">
         <span class="env-letter-title">Merry Christmas!</span>
-        <span class="env-letter-sub">From Little Santa • 2026</span>
+        <span class="env-letter-sub">From Little Jahnvi • 2026</span>
       </div>
       <div class="env-front"></div>
       <div class="env-flap"></div>
       <div class="wax-seal" aria-hidden="true">🎅</div>
     </div>
     <button id="unwrapBtn" class="tap-pill">✉️ Tap Wax Seal to Open</button>
-    <div id="scrollCue" class="scroll-cue">⬇️ Scroll down for Little Santa's snowy wishes ⬇️</div>
+    <div id="scrollCue" class="scroll-cue">⬇️ Scroll down for Little Jahnvi's snowy wishes ⬇️</div>
   </section>
 
   <!-- ========================================================================
-       LITTLE SANTA MAGICAL SNOW GLOBE
+       SECTION 2: LITTLE JAHNVI'S GIFT BOX UNWRAPPING & SNOW GLOBE REVEAL
        ======================================================================== -->
   <section id="santaSection">
     <div class="glass-card reveal-on-scroll">
       <span class="badge">❄️ Little Santa's Snow Globe ❄️</span>
 
-      <div class="snowglobe-wrap" id="snowglobeTrigger" title="Tap to shake the snow globe!">
-        <div class="globe-halo"></div>
-        <!-- Festive Santa Hat Perched on Snow Globe -->
-        <svg class="globe-santa-hat" viewBox="0 0 100 88" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <path d="M16,58 C20,16 68,8 84,38 C90,48 82,56 74,56 Z" fill="#c81e32" />
-          <path d="M22,52 C28,22 60,16 74,36" fill="none" stroke="#e6394e" stroke-width="4" stroke-linecap="round" opacity="0.6" />
-          <rect x="10" y="52" width="68" height="16" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
-          <circle cx="86" cy="42" r="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5" />
-        </svg>
-
-        <div class="snowglobe-dome" id="snowglobeDome">
-          <!-- Upload both index.html and 1000024007.jpg to the same GitHub folder -->
-          <img
-            id="santaPortrait"
-            src="1000024007.jpg"
-            alt="Little Princess Santa Christmas Portrait"
-            onerror="this.onerror=null;this.src='https://placehold.co/460x460/c81e32/ffffff?text=Little+Santa';"
-          />
-          <div class="globe-snow-overlay"></div>
-          <div class="globe-gloss"></div>
-        </div>
-        <div class="snowglobe-base">
-          <span class="snowglobe-plaque">Little Princess • 2026</span>
+      <div class="reveal-stage" id="revealStage">
+        <!-- Luxury 3D-Style Berry-Red & Gold Gift Box -->
+        <div class="luxury-gift-box" id="giftBoxTrigger" role="button" tabindex="0" aria-label="Tap to unwrap Little Santa gift box">
+          <div class="gift-inner-glow" aria-hidden="true"></div>
+          <div class="gift-lid">
+            <div class="gift-bow" aria-hidden="true">
+              <span class="bow-loop left"></span>
+              <span class="bow-loop right"></span>
+              <span class="bow-knot"></span>
+            </div>
+          </div>
+          <div class="gift-body">
+            <span class="gift-tag">For You 🎅</span>
+          </div>
         </div>
 
-        <div class="globe-controls">
-          <button type="button" id="shakeGlobeBtn" class="shake-btn">❄️ Shake Snow Globe</button>
+        <!-- Clean Snow Globe (Pops Out When Unwrapped) -->
+        <div class="snowglobe-wrap" id="snowglobeTrigger" title="Tap to shake the snow globe!">
+          <div class="globe-halo"></div>
+
+          <div class="snowglobe-dome" id="snowglobeDome">
+            <!-- Upload both index.html and 1000024007.jpg to the same GitHub folder -->
+            <img
+              id="santaPortrait"
+              src="1000024007.jpg"
+              alt="Little Jahnvi Christmas Portrait"
+              onerror="this.onerror=null;this.src='https://placehold.co/460x460/c81e32/ffffff?text=Little+Jahnvi';"
+            />
+            <div class="globe-snow-overlay"></div>
+            <div class="globe-gloss"></div>
+          </div>
+          <div class="snowglobe-base">
+            <span class="snowglobe-plaque">Little Princess • 2026</span>
+          </div>
         </div>
       </div>
 
-      <p class="recipient-line">Dear <span id="cardName">Family &amp; Friends</span>,</p>
-      <h1>Merry Christmas!</h1>
-      <p class="body-text">
+      <div class="globe-controls">
+        <button type="button" id="shakeGlobeBtn" class="shake-btn">🎁 Reveal the Santa</button>
+      </div>
+
+      <p class="recipient-line typewriter-target">Dear <span id="cardName">Family &amp; Friends</span>,</p>
+      <h1 class="typewriter-target">Merry Christmas!</h1>
+      <p class="body-text typewriter-target">
         Sending you giant toddler hugs, joyful giggles, and snowy Christmas magic straight from our 1.5-year-old Little Princess Santa!
       </p>
 
@@ -958,13 +1170,13 @@
   </section>
 
   <!-- ========================================================================
-       INTERACTIVE WISH TREE
+       SECTION 3: INTERACTIVE WISH TREE
        ======================================================================== -->
   <section id="wishTreeSection">
     <div class="glass-card reveal-on-scroll">
       <span class="badge">🎄 Tap Ornaments for Blessings 🎄</span>
-      <h2>Little Santa's Wish Tree</h2>
-      <p class="body-text" style="margin-bottom: 10px;">
+      <h2 class="typewriter-target">Little Santa's Wish Tree</h2>
+      <p class="body-text typewriter-target" style="margin-bottom: 10px;">
         Tap the glowing ornaments on the Christmas tree to reveal a special holiday blessing for you:
       </p>
 
@@ -1023,13 +1235,13 @@
   </section>
 
   <!-- ========================================================================
-       NEW YEAR 2027 COUNTDOWN
+       SECTION 4: NEW YEAR 2027 COUNTDOWN
        ======================================================================== -->
   <section id="newYearSection">
     <div class="glass-card reveal-on-scroll">
       <span class="badge">✨ Cheers to 2027 ✨</span>
-      <h2>Happy New Year!</h2>
-      <p class="body-text">
+      <h2 class="typewriter-target">Happy New Year!</h2>
+      <p class="body-text typewriter-target">
         As we welcome 2027, we wish you good health, endless joy, and bright new beginnings all year long.
       </p>
 
@@ -1055,7 +1267,7 @@
     }
 
     /* ========================================================================
-       2. WEB AUDIO API FESTIVE CHIMES ("Jingle Bells")
+       2. WEB AUDIO API FESTIVE CHIMES ("Jingle Bells" - Slow Music-Box)
        ======================================================================== */
     let audioCtx = null;
     let playing = false;
@@ -1096,25 +1308,29 @@
     }
 
     function startMusic() {
-      if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        if (playing) return;
+        playing = true;
+        audioBtn.textContent = '🔊 Mute Chimes';
+        let i = 0;
+        const beatMs = 460;
+        const step = () => {
+          if (!playing) return;
+          const [n, b] = MELODY[i];
+          playNote(NOTES[n], (b * beatMs) / 1000);
+          i = (i + 1) % MELODY.length;
+          timer = setTimeout(step, b * beatMs + (i === 0 ? 1400 : 0));
+        };
+        step();
+      } catch (err) {
+        console.warn('Audio playback could not start:', err);
       }
-      if (audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
-      if (playing) return;
-      playing = true;
-      audioBtn.textContent = '🔊 Mute Chimes';
-      let i = 0;
-      const beatMs = 460;
-      const step = () => {
-        if (!playing) return;
-        const [n, b] = MELODY[i];
-        playNote(NOTES[n], (b * beatMs) / 1000);
-        i = (i + 1) % MELODY.length;
-        timer = setTimeout(step, b * beatMs + (i === 0 ? 1400 : 0));
-      };
-      step();
     }
 
     function stopMusic() {
@@ -1247,7 +1463,7 @@
     }
 
     /* ========================================================================
-       4. ENVELOPE UNWRAP, SNOW GLOBE SHAKE, WISH TREE & COOKIE/HUG INTERACTIONS
+       4. ENVELOPE UNWRAP (AUTO-SCROLL TO PAGE 2 AFTER 2 SECONDS)
        ======================================================================== */
     function unwrap() {
       document.getElementById('envelopeStage').classList.add('opened');
@@ -1256,7 +1472,7 @@
       burst(W * 0.5, H * 0.35);
       setTimeout(() => {
         document.getElementById('santaSection').scrollIntoView({ behavior: 'smooth' });
-      }, 850);
+      }, 2000);
     }
 
     document.getElementById('envelopeStage').addEventListener('click', unwrap);
@@ -1265,8 +1481,31 @@
     });
     document.getElementById('unwrapBtn').addEventListener('click', unwrap);
 
-    function shakeSnowGlobe() {
+    /* ========================================================================
+       5. LUXURY GIFT BOX UNWRAPPING & SNOW GLOBE POP-OUT REVEAL
+       ======================================================================== */
+    let santaRevealed = false;
+    function handleSnowGlobeAction() {
+      const stage = document.getElementById('revealStage');
       const dome = document.getElementById('snowglobeDome');
+      const btn = document.getElementById('shakeGlobeBtn');
+
+      if (!santaRevealed) {
+        santaRevealed = true;
+        stage.classList.add('unwrapped');
+        btn.textContent = '❄️ Shake Snow Globe';
+
+        // Multi-burst celebratory sparkles from inside the gift box
+        const stageRect = stage.getBoundingClientRect();
+        const cx = stageRect.left + stageRect.width / 2;
+        const cy = stageRect.top + stageRect.height / 2;
+        burst(cx, cy);
+        setTimeout(() => burst(cx - 42, cy - 30), 160);
+        setTimeout(() => burst(cx + 42, cy - 30), 260);
+        return;
+      }
+
+      // Subsequent clicks shake the revealed snow globe & burst sparkles
       dome.classList.remove('shaking');
       void dome.offsetWidth;
       dome.classList.add('shaking');
@@ -1276,10 +1515,17 @@
 
     document.getElementById('shakeGlobeBtn').addEventListener('click', (e) => {
       e.stopPropagation();
-      shakeSnowGlobe();
+      handleSnowGlobeAction();
     });
-    document.getElementById('snowglobeDome').addEventListener('click', shakeSnowGlobe);
+    document.getElementById('giftBoxTrigger').addEventListener('click', handleSnowGlobeAction);
+    document.getElementById('giftBoxTrigger').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') handleSnowGlobeAction();
+    });
+    document.getElementById('snowglobeDome').addEventListener('click', handleSnowGlobeAction);
 
+    /* ========================================================================
+       6. WISH TREE ORNAMENTS & COOKIE/HUG INTERACTIONS
+       ======================================================================== */
     document.querySelectorAll('.ornament-spot').forEach((spot) => {
       spot.addEventListener('click', function () {
         this.classList.add('tapped');
@@ -1317,13 +1563,100 @@
     });
 
     /* ========================================================================
-       5. SCROLL REVEAL OBSERVER
+       7. SCROLL REVEAL OBSERVER & LETTER-BY-LETTER TYPEWRITER (SECTIONS 2, 3, 4)
        ======================================================================== */
+    function runLetterByLetter(el, charDelay = 38) {
+      if (el.dataset.typed === 'true') return;
+      el.dataset.typed = 'true';
+
+      const originalHTML = el.dataset.originalHtml || el.innerHTML;
+      const temp = document.createElement('div');
+      temp.innerHTML = originalHTML;
+
+      const chars = [];
+      function extractNodes(node, parentTag, parentAttrs) {
+        if (node.nodeType === Node.TEXT_NODE) {
+          const text = node.nodeValue.replace(/\s+/g, ' ');
+          for (let i = 0; i < text.length; i++) {
+            chars.push({ ch: text.charAt(i), tag: parentTag, attrs: parentAttrs });
+          }
+        } else if (node.nodeType === Node.ELEMENT_NODE) {
+          const attrs = Array.from(node.attributes).map(a => [a.name, a.value]);
+          Array.from(node.childNodes).forEach(child =>
+            extractNodes(child, node.tagName.toLowerCase(), attrs)
+          );
+        }
+      }
+      Array.from(temp.childNodes).forEach(child => extractNodes(child, null, null));
+
+      while (chars.length && chars[0].ch === ' ') chars.shift();
+      while (chars.length && chars[chars.length - 1].ch === ' ') chars.pop();
+
+      el.innerHTML = '';
+      const cursor = document.createElement('span');
+      cursor.className = 'typewriter-cursor';
+      el.appendChild(cursor);
+
+      let activeSpan = null;
+      let activeKey = null;
+      let idx = 0;
+
+      const typeNextChar = () => {
+        if (idx < chars.length) {
+          const item = chars[idx];
+          const key = item.tag ? `${item.tag}:${JSON.stringify(item.attrs)}` : null;
+
+          if (item.tag) {
+            if (activeKey !== key) {
+              activeSpan = document.createElement(item.tag);
+              if (item.attrs) {
+                item.attrs.forEach(([k, v]) => activeSpan.setAttribute(k, v));
+              }
+              cursor.insertAdjacentElement('beforebegin', activeSpan);
+              activeKey = key;
+            }
+            activeSpan.appendChild(document.createTextNode(item.ch));
+          } else {
+            activeSpan = null;
+            activeKey = null;
+            cursor.insertAdjacentText('beforebegin', item.ch);
+          }
+
+          idx += 1;
+          setTimeout(typeNextChar, charDelay);
+        } else {
+          setTimeout(() => cursor.remove(), 420);
+        }
+      };
+
+      typeNextChar();
+    }
+
+    document.querySelectorAll('.typewriter-target').forEach((el) => {
+      el.dataset.originalHtml = el.innerHTML;
+      el.innerHTML = '';
+    });
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add('reveal');
+
+            const targets = entry.target.querySelectorAll('.typewriter-target');
+            let delay = 220;
+            targets.forEach((targetEl) => {
+              if (targetEl.dataset.typed !== 'true') {
+                const isHeading = targetEl.tagName === 'H1' || targetEl.tagName === 'H2';
+                const speed = isHeading ? 68 : 26;
+                const charCount = (targetEl.dataset.originalHtml || '').replace(/<[^>]*>/g, '').trim().length;
+                setTimeout(() => {
+                  runLetterByLetter(targetEl, speed);
+                }, delay);
+                delay += Math.min(1800, charCount * speed + 180);
+              }
+            });
+
             if (entry.target.closest('#newYearSection')) {
               fireworksOn = true;
               burst(W * 0.5, H * 0.3);
@@ -1331,12 +1664,12 @@
           }
         });
       },
-      { threshold: 0.25 }
+      { threshold: 0.22 }
     );
     document.querySelectorAll('.reveal-on-scroll').forEach((el) => observer.observe(el));
 
     /* ========================================================================
-       6. NEW YEAR 2027 LIVE COUNTDOWN
+       8. NEW YEAR 2027 LIVE COUNTDOWN
        ======================================================================== */
     const targetDate = new Date('January 1, 2027 00:00:00').getTime();
     function updateCountdown() {
@@ -1350,33 +1683,178 @@
     setInterval(updateCountdown, 1000);
 
     /* ========================================================================
-       7. START ANIMATION & SLEIGH STARDUST ON WINDOW LOAD
+       9. DUAL CONTINUOUS OUTER-PERIMETER CLOCKWISE SANTA SLEIGHS (SLOW)
+       ======================================================================== */
+    const SANTA_SLEIGH_SVG = `
+      <svg viewBox="0 0 380 130" xmlns="http://www.w3.org/2000/svg">
+        <!-- Golden Magic Trail -->
+        <path d="M12,92 Q65,105 115,96" fill="none" stroke="#f6c945" stroke-width="3" stroke-dasharray="5 6" opacity="0.85" />
+        <circle cx="24" cy="84" r="3" fill="#d99b00" />
+        <circle cx="48" cy="102" r="2.5" fill="#d99b00" />
+        <circle cx="72" cy="86" r="2.5" fill="#c81e32" />
+
+        <!-- Reins connecting Santa to Reindeer -->
+        <path d="M155,66 Q210,78 278,66" fill="none" stroke="#a67200" stroke-width="2" />
+        <path d="M155,66 Q220,84 328,64" fill="none" stroke="#a67200" stroke-width="1.8" />
+
+        <!-- Sleigh Runners (Gold) -->
+        <path d="M62,108 L168,108 Q186,108 188,92" fill="none" stroke="#d99b00" stroke-width="4.5" stroke-linecap="round" />
+        <line x1="88" y1="94" x2="84" y2="108" stroke="#a67200" stroke-width="3.5" />
+        <line x1="146" y1="94" x2="146" y2="108" stroke="#a67200" stroke-width="3.5" />
+
+        <!-- Sleigh Body (Berry Red & Gold Trim) -->
+        <path d="M64,56 Q68,96 96,96 L154,96 Q172,96 174,72 L152,72 Q144,82 126,82 L98,82 Q82,82 78,56 Z" fill="#c81e32" />
+        <path d="M64,56 Q68,96 96,96 L154,96 Q172,96 174,72" fill="none" stroke="#f6c945" stroke-width="3.5" stroke-linecap="round" />
+
+        <!-- Gift Sack in Back of Sleigh -->
+        <circle cx="88" cy="64" r="17" fill="#0f4c3a" />
+        <rect x="81" y="45" width="14" height="6" rx="2" fill="#f6c945" />
+        <rect x="96" y="54" width="12" height="12" rx="2" fill="#e6394e" transform="rotate(-12 96 54)" />
+
+        <!-- Santa Sitting in Sleigh -->
+        <circle cx="128" cy="64" r="16" fill="#c81e32" />
+        <rect x="124" y="50" width="8" height="24" rx="3" fill="#ffffff" />
+        <!-- Santa Head & Beard -->
+        <circle cx="130" cy="42" r="11" fill="#f3c1a0" />
+        <path d="M120,44 Q130,58 140,44 Q136,52 130,52 Q124,52 120,44 Z" fill="#ffffff" />
+        <!-- Santa Hat -->
+        <path d="M119,37 C121,22 137,20 143,33 L139,37 Z" fill="#c81e32" />
+        <rect x="118" y="34" width="23" height="5" rx="2.5" fill="#ffffff" />
+        <circle cx="116" cy="36" r="3.5" fill="#ffffff" />
+        <!-- Waving Arm -->
+        <path d="M138,56 L152,44" stroke="#c81e32" stroke-width="7" stroke-linecap="round" />
+        <circle cx="153" cy="43" r="4" fill="#ffffff" />
+
+        <!-- Reindeer 1 (Back) -->
+        <g transform="translate(245, 42)">
+          <ellipse cx="26" cy="32" rx="16" ry="9" fill="#8b5a2b" />
+          <path d="M36,28 L42,14 L48,16 L43,30 Z" fill="#8b5a2b" />
+          <circle cx="46" cy="14" r="6.5" fill="#9c6633" />
+          <path d="M43,8 L40,0 M40,4 L36,2 M46,8 L49,0 M49,4 L53,2" stroke="#5c3a18" stroke-width="2" stroke-linecap="round" />
+          <path d="M15,38 L8,50 M22,39 L18,52 M34,39 L42,50 M39,37 L48,47" stroke="#6f451e" stroke-width="3" stroke-linecap="round" />
+          <circle cx="52" cy="14" r="2.2" fill="#1e293b" />
+        </g>
+
+        <!-- Rudolph (Lead Reindeer with Glowing Red Nose) -->
+        <g transform="translate(302, 36)">
+          <ellipse cx="26" cy="32" rx="16" ry="9" fill="#9c6633" />
+          <path d="M36,28 L42,14 L48,16 L43,30 Z" fill="#9c6633" />
+          <circle cx="46" cy="14" r="6.5" fill="#ad733c" />
+          <path d="M43,8 L40,0 M40,4 L36,2 M46,8 L49,0 M49,4 L53,2" stroke="#5c3a18" stroke-width="2" stroke-linecap="round" />
+          <path d="M15,38 L7,50 M22,39 L17,52 M34,39 L43,49 M39,37 L49,45" stroke="#7a4c22" stroke-width="3" stroke-linecap="round" />
+          <circle cx="53" cy="14" r="3.2" fill="#ff1e38" />
+          <circle cx="53" cy="14" r="6.5" fill="#ff1e38" opacity="0.35" />
+        </g>
+      </svg>
+    `;
+
+    const rig1 = document.getElementById('santaPerimeterRig1');
+    const rig2 = document.getElementById('santaPerimeterRig2');
+    if (rig1) rig1.innerHTML = SANTA_SLEIGH_SVG;
+    if (rig2) rig2.innerHTML = SANTA_SLEIGH_SVG;
+
+    let perimeterProgress = 0; // Normalized 0.0 -> 1.0 around the full perimeter
+    let lastTimestamp = 0;
+    let perimeterSparkTick = 0;
+    const LAP_DURATION_MS = 21000; // Slightly faster ~21-second full clockwise lap
+
+    function positionSleighOnPerimeter(rigEl, progress, emitSpark) {
+      if (!rigEl) return;
+
+      const sw = rigEl.offsetWidth || 158;
+      const sh = rigEl.offsetHeight || 54;
+
+      const marginX = 14;
+      const marginTop = 26;
+      const marginBottom = 28;
+
+      const leftX = marginX + sw * 0.12;
+      const rightX = Math.max(leftX + 100, W - marginX - sw * 0.12);
+      const topY = marginTop + sh * 0.5;
+      const bottomY = Math.max(topY + 120, H - marginBottom - sh * 0.5);
+
+      const edgeW = rightX - leftX;
+      const edgeH = bottomY - topY;
+      const totalPerim = 2 * (edgeW + edgeH);
+      const dist = (progress % 1) * totalPerim;
+
+      let cx = leftX;
+      let cy = topY;
+      let transformStr = '';
+      let tailDx = -1;
+      let tailDy = 0;
+
+      if (dist < edgeW) {
+        // Edge 1 (Top): Left -> Right
+        cx = leftX + dist;
+        cy = topY;
+        transformStr = `translate3d(${(cx - sw / 2).toFixed(1)}px, ${(cy - sh / 2).toFixed(1)}px, 0) rotate(0deg)`;
+        tailDx = -1;
+        tailDy = 0;
+      } else if (dist < edgeW + edgeH) {
+        // Edge 2 (Right): Top -> Bottom (rotate 90deg clockwise)
+        cx = rightX;
+        cy = topY + (dist - edgeW);
+        transformStr = `translate3d(${(cx - sw / 2).toFixed(1)}px, ${(cy - sh / 2).toFixed(1)}px, 0) rotate(90deg)`;
+        tailDx = 0;
+        tailDy = -1;
+      } else if (dist < 2 * edgeW + edgeH) {
+        // Edge 3 (Bottom): Right -> Left (flipped horizontally so Santa stays upright)
+        cx = rightX - (dist - (edgeW + edgeH));
+        cy = bottomY;
+        transformStr = `translate3d(${(cx - sw / 2).toFixed(1)}px, ${(cy - sh / 2).toFixed(1)}px, 0) scaleX(-1)`;
+        tailDx = 1;
+        tailDy = 0;
+      } else {
+        // Edge 4 (Left): Bottom -> Top (rotate -90deg)
+        cx = leftX;
+        cy = bottomY - (dist - (2 * edgeW + edgeH));
+        transformStr = `translate3d(${(cx - sw / 2).toFixed(1)}px, ${(cy - sh / 2).toFixed(1)}px, 0) rotate(-90deg)`;
+        tailDx = 0;
+        tailDy = 1;
+      }
+
+      rigEl.style.transform = transformStr;
+
+      if (emitSpark) {
+        const tailOffset = sw * 0.4;
+        sparks.push({
+          x: cx + tailDx * tailOffset + (Math.random() - 0.5) * 10,
+          y: cy + tailDy * tailOffset + (Math.random() - 0.5) * 10,
+          vx: tailDx * (0.45 + Math.random() * 0.65) + (Math.random() - 0.5) * 0.5,
+          vy: tailDy * (0.45 + Math.random() * 0.65) + (Math.random() - 0.5) * 0.5,
+          alpha: 1,
+          decay: 0.022,
+          color: Math.random() > 0.35 ? '#d99b00' : '#c81e32',
+          size: Math.random() * 2.4 + 1.2
+        });
+      }
+    }
+
+    function updatePerimeterSleighs(timestamp) {
+      if (!lastTimestamp) lastTimestamp = timestamp;
+      const dt = timestamp - lastTimestamp;
+      lastTimestamp = timestamp;
+
+      // Advance smoothly using real elapsed time (~28s per full lap)
+      perimeterProgress = (perimeterProgress + dt / LAP_DURATION_MS) % 1;
+
+      perimeterSparkTick += 1;
+      const emitSpark = perimeterSparkTick % 3 === 0;
+
+      // Santa 1 starts at 0.0, Santa 2 starts directly opposite at 0.5 (same clockwise direction)
+      positionSleighOnPerimeter(rig1, perimeterProgress, emitSpark);
+      positionSleighOnPerimeter(rig2, (perimeterProgress + 0.5) % 1, emitSpark);
+
+      requestAnimationFrame(updatePerimeterSleighs);
+    }
+
+    /* ========================================================================
+       10. START ALL ANIMATIONS ON WINDOW LOAD
        ======================================================================== */
     window.onload = function () {
       animateFx();
-
-      const sleighStart = Date.now();
-      const sleighSparkInterval = setInterval(() => {
-        if (Date.now() - sleighStart > 6500) {
-          clearInterval(sleighSparkInterval);
-          return;
-        }
-        const rig = document.getElementById('santaSleighRig');
-        if (!rig) return;
-        const rect = rig.getBoundingClientRect();
-        if (rect.right > 0 && rect.left < W) {
-          sparks.push({
-            x: rect.left + rect.width * 0.22,
-            y: rect.top + rect.height * 0.72 + (Math.random() - 0.5) * 14,
-            vx: -1.2 - Math.random() * 1.5,
-            vy: (Math.random() - 0.3) * 1.2,
-            alpha: 1,
-            decay: 0.022,
-            color: Math.random() > 0.35 ? '#d99b00' : '#c81e32',
-            size: Math.random() * 2.6 + 1.4
-          });
-        }
-      }, 65);
+      requestAnimationFrame(updatePerimeterSleighs);
     };
   </script>
 </body>
